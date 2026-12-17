@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Confirmação de declaração de matrícula FIAP" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Confirmação de Matrícula | FIAP</title>
+    <style>
+      :root {
+        --fiap-red: #ed174c;
+        --ink: #17171a;
+        --muted: #6f7077;
+        --line: #e8e8eb;
+        --paper: #ffffff;
+        --canvas: #f4f4f5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 50% 15%, #fff 0, transparent 38%),
+          var(--canvas);
+        font-family: "Avenir Next", Avenir, "Century Gothic", sans-serif;
+      }
+
+      .documento {
+        position: relative;
+        width: min(100%, 760px);
+        overflow: hidden;
+        padding: 58px clamp(28px, 7vw, 76px) 52px;
+        text-align: center;
+        background: var(--paper);
+        border: 1px solid rgba(23, 23, 26, 0.07);
+        border-radius: 4px;
+        box-shadow: 0 24px 70px rgba(18, 18, 20, 0.09);
+      }
+
+      .logo {
+        display: block;
+        width: min(100%, 320px);
+        height: auto;
+        margin: -38px auto 8px;
+      }
+
+      .introducao {
+        max-width: 570px;
+        margin: 0 auto 36px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+
+      .introducao strong {
+        color: var(--ink);
+        font-weight: 650;
+      }
+
+      .dados {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        margin: 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .dado {
+        padding: 22px 16px;
+      }
+
+      .dado:nth-child(odd) {
+        border-right: 1px solid var(--line);
+      }
+
+      .dado:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+      }
+
+      dt {
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      dd {
+        margin: 0;
+        font-size: clamp(0.98rem, 3vw, 1.1rem);
+        font-weight: 650;
+      }
+
+      .curso {
+        margin: 0 auto 30px;
+      }
+
+      .curso span {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .curso strong {
+        display: block;
+        font-size: clamp(1.08rem, 3vw, 1.35rem);
+        font-weight: 650;
+        line-height: 1.45;
+      }
+
+      .rodape {
+        margin-top: 35px;
+        padding-top: 26px;
+        color: #7b7c82;
+        border-top: 1px solid var(--line);
+        font-size: 0.71rem;
+        line-height: 1.65;
+      }
+
+      .rodape p {
+        margin: 5px 0;
+      }
+
+      .rodape strong {
+        color: #4d4e53;
+        font-weight: 700;
+      }
+
+      @media (max-width: 540px) {
+        body {
+          padding: 0;
+          background: var(--paper);
+        }
+
+        .documento {
+          min-height: 100vh;
+          min-height: 100dvh;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          padding:
+            max(28px, env(safe-area-inset-top))
+            max(18px, env(safe-area-inset-right))
+            max(24px, env(safe-area-inset-bottom))
+            max(18px, env(safe-area-inset-left));
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .logo {
+          width: min(82vw, 300px);
+          margin: -40px auto -2px;
+        }
+
+        .introducao {
+          margin-bottom: 24px;
+          font-size: 0.88rem;
+          line-height: 1.6;
+        }
+
+        .dados {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .dado:nth-child(odd) {
+          border-right: 1px solid var(--line);
+        }
+
+        .dado:nth-child(n + 3) {
+          border-top: 1px solid var(--line);
+        }
+
+        .dado {
+          min-width: 0;
+          padding: 15px 5px;
+        }
+
+        dt {
+          margin-bottom: 6px;
+          font-size: 0.58rem;
+          letter-spacing: 0.07em;
+          line-height: 1.3;
+        }
+
+        dd {
+          font-size: clamp(0.82rem, 4vw, 0.98rem);
+          overflow-wrap: anywhere;
+        }
+
+        .curso {
+          margin: 0 auto 22px;
+        }
+
+        .curso span {
+          margin-bottom: 6px;
+          font-size: 0.6rem;
+        }
+
+        .curso strong {
+          font-size: 1rem;
+          line-height: 1.4;
+        }
+
+        .rodape {
+          margin-top: 22px;
+          padding-top: 20px;
+          font-size: 0.65rem;
+          line-height: 1.55;
+        }
+
+      }
+
+      @media print {
+        @page {
+          margin: 16mm;
+        }
+
+        body {
+          min-height: auto;
+          padding: 0;
+          background: #fff;
+        }
+
+        .documento {
+          width: 100%;
+          border: 1px solid var(--line);
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="documento" aria-label="Comprovante de matrícula FIAP">
+      <img class="logo" src="logo-fiap.png" alt="FIAP" />
+
+      <p class="introducao">
+        Declaramos, para os devidos fins, que
+        <strong>Gabriel Matos Marques Silva</strong> encontra-se regularmente
+        matriculado nesta instituição de ensino.
+      </p>
+
+      <div class="curso">
+        <span>Curso</span>
+        <strong>Pós-Graduação em Arquitetura de Software</strong>
+      </div>
+
+      <dl class="dados" aria-label="Dados do aluno">
+        <div class="dado">
+          <dt>Número de matrícula</dt>
+          <dd>359269</dd>
+        </div>
+        <div class="dado">
+          <dt>CPF</dt>
+          <dd>454.627.178-65</dd>
+        </div>
+        <div class="dado">
+          <dt>RG</dt>
+          <dd>46.390.647-0</dd>
+        </div>
+        <div class="dado">
+          <dt>Data da matrícula</dt>
+          <dd>10/02/2026</dd>
+        </div>
+        <div class="dado">
+          <dt>Validade</dt>
+          <dd>16/08/2027</dd>
+        </div>
+        <div class="dado">
+          <dt>Situação</dt>
+          <dd>Ativo</dd>
+        </div>
+      </dl>
+
+      <footer class="rodape" aria-label="Dados institucionais da FIAP">
+        <p><strong>Mantenedora:</strong> VSTP Educação S/A</p>
+        <p><strong>CNPJ:</strong> 11.319.526/0001-55</p>
+        <p>
+          <strong>Endereço:</strong> Av. Lins de Vasconcelos, 1264 —
+          Aclimação / Cambuci, São Paulo - SP — CEP 01538-001
+        </p>
+        <p><strong>Contato institucional:</strong> (11) 3385-8010</p>
+      </footer>
+    </main>
+  </body>
+</html>
